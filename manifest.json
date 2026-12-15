@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "UTMka — генератор UTM-меток и проверка ссылок",
+  "version": "1.0.1",
+  "description": "Быстрое создание UTM-меток для Яндекс Директ, VK Рекламы и Telegram Ads в 1 клик + проверка доступности посадочной страницы.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "UTMka — создать UTM-метку для текущей страницы",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

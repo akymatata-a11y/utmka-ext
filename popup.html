@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTM-генератор и чекер ссылок</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Шапка -->
+    <header class="header">
+      <div class="logo-group">
+        <span class="logo-badge">UTM</span>
+        <h1 class="title">UTM-генератор</h1>
+      </div>
+      <span id="url-status" class="status-badge status-loading" title="Проверка доступности посадочной страницы">
+        Проверка...
+      </span>
+    </header>
+
+    <!-- Базовый URL -->
+    <section class="section">
+      <div class="label-row">
+        <label for="base-url">Посадочная страница (URL)</label>
+        <button type="button" id="clean-url-btn" class="text-btn" title="Удалить старые UTM-метки из адреса">
+          Очистить метки
+        </button>
+      </div>
+      <input type="url" id="base-url" class="input" placeholder="https://example.com" />
+    </section>
+
+    <!-- Выбор рекламной сети (Пресеты) -->
+    <section class="section">
+      <label class="block-label">Рекламная система (динамические теги)</label>
+      <div class="presets-grid">
+        <button type="button" class="preset-btn active" data-preset="yandex">Я.Директ</button>
+        <button type="button" class="preset-btn" data-preset="vk">VK Реклама</button>
+        <button type="button" class="preset-btn" data-preset="tg">TG Ads</button>
+        <button type="button" class="preset-btn" data-preset="custom">Свой</button>
+      </div>
+    </section>
+
+    <!-- Поля UTM-параметров -->
+    <section class="section utm-fields">
+      <div class="grid-2">
+        <div class="field">
+          <label for="utm-source">utm_source *</label>
+          <input type="text" id="utm-source" class="input input-sm" placeholder="yandex">
+        </div>
+        <div class="field">
+          <label for="utm-medium">utm_medium *</label>
+          <input type="text" id="utm-medium" class="input input-sm" placeholder="cpc">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="utm-campaign">utm_campaign</label>
+          <input type="text" id="utm-campaign" class="input input-sm" placeholder="{campaign_id}">
+        </div>
+        <div class="field">
+          <label for="utm-content">utm_content</label>
+          <input type="text" id="utm-content" class="input input-sm" placeholder="{ad_id}">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="utm-term">utm_term</label>
+        <input type="text" id="utm-term" class="input input-sm" placeholder="{keyword}">
+      </div>
+    </section>
+
+    <!-- Итоговая ссылка и кнопка копирования -->
+    <section class="section result-box">
+      <label for="result-url">Готовая ссылка с метками</label>
+      <textarea id="result-url" class="textarea" rows="2" readonly></textarea>
+      <button type="button" id="copy-btn" class="primary-btn">
+        Скопировать ссылку
+      </button>
+    </section>
+
+    <!-- Нативный реферальный блок (RevShare монетизация) -->
+    <section class="partner-card">
+      <div class="partner-header">
+        <span class="partner-title">Инструменты экономии бюджета</span>
+        <span class="partner-tag">Pro</span>
+      </div>
+      <div class="partner-links">
+        <!-- Замените href на ваши реферальные ссылки Click.ru / Vitamin.tools / eLama -->
+        <a href="https://vitamin.tools/?friend=d74a2b78-c054-4724-8332-ced799829ca6" target="_blank" rel="noopener noreferrer" class="partner-item" id="ref-cashback">
+          <div class="partner-item-main">
+            <strong>Вернуть до 10% бюджета рекламы</strong>
+            <span>Единый кабинет для Я.Директ, VK и TG Ads</span>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+
+        <!-- Замените href на вашу реферальную ссылку Botfaqtor / Clickfraud -->
+        <a href="https://my.botfaqtor.ru/register?partner_id=AVW2" target="_blank" rel="noopener noreferrer" class="partner-item" id="ref-antifraud">
+          <div class="partner-item-main">
+            <strong>Защитить ссылку от скликивания</strong>
+            <span>Блокировка ботов и экономия до 25% кликов</span>
+          </div>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- История ссылок -->
+    <details class="history-details">
+      <summary>История последних ссылок (<span id="history-count">0</span>)</summary>
+      <ul id="history-list" class="history-list"></ul>
+    </details>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
